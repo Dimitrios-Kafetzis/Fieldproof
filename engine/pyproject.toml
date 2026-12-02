@@ -37,9 +37,9 @@ dependencies = [
   "mcap==1.6.0",
   "mcap-ros2-support==0.6.0",
   "pydantic==2.14.4",
-  "pyyaml==6.0.3",
+  "pyyaml==6.0.4",
   "rich==15.0.0",
-  "typer==0.29.2",
+  "typer==0.29.3",
 ]
 
 [project.urls]
@@ -116,7 +116,7 @@ dev = [
   "fieldproof-example-assertions",
   "pytest==9.2.0",
   "pytest-cov==7.1.0",
-  "types-docker==7.2.0.20261102",
+  "types-docker==7.2.0.20261122",
 ]
 
 [tool.hatch.version]

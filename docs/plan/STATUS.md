@@ -101,7 +101,17 @@ v0.3.0)
 
 ## Open questions for the maintainer
 
-1. ~~GitHub owner and visibility~~ Resolved 2026-10-14: public repo at https://github.com/Dimitrios-Kafetzis/Fieldproof.
+1. ~~GitHub owner and visibility~~ Resolved 2026-10-14: public repo at
+   https://github.com/Dimitrios-Kafetzis/Fieldproof. **Private from 2026-11-23 to 2026-11-25.** A
+   private repository runs its Actions on 2-core hosted runners (a public one on 4-core): the UGV
+   scenario's vehicle, budgeted at 2 CPUs, saw its software-rendered lidar fall under 2 Hz and Nav2
+   stop answering, the integration tests of the image job timed out, lychee got 404 for the
+   repository's own link and GitHub Pages went off. Larger hosted runners are an organization
+   feature (Team plan or above), so the maintainer made the repository public again and re-enabled
+   Pages. The closed #135 (branch `ci/private-repo`) keeps the alternative, the heavy jobs on a
+   self-hosted runner behind the variable `FIELDPROOF_HEAVY_RUNNER`, should the repository go
+   private again. Writes to the repository (commits, pushes, PR changes) happen outside Greek
+   working hours, 20:00 to 08:00 Athens time, by the maintainer's rule of 2026-11-25.
 2. Any real vehicle repository, URDF, field logs or flight controller available for the optional inputs.
    Vehicle part resolved 2026-10-16 (after #21): the reference vehicles up to 1.0.0 are realistic
    synthetic examples and no real URDF will be supplied; P4-T03 and P5-T02 follow the same rule.
