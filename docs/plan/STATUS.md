@@ -188,3 +188,16 @@ v0.3.0)
    `examples/demo_m2.sh` is the demo as built (the fleet, a dropped link, events and faults, the
    two clocks, the matrix, the replay, the onboarding). Amend `02-roadmap.md` at the sign-off, or
    ask for the link-profile sweep as a follow-up matrix file.
+10. **Integration flakes on the hosted runner (#67, #79).** Since #129 (2026-11-23) the CI of `main`
+    failed three times in seven completed runs: twice `ugv_obstacle_replan` stalled (`drive_ahead:
+    no result within 480 s`, #79; 2026-11-23 and 2026-11-25) and once, on 2026-12-02 (run
+    46935939873, the re-run of the 0.20.4 CI after GitHub's Actions outage), `ugv_link_loss`
+    answered 5 of 269 probes past the two-second edge of #129 (#67's symptom, a fifth recurrence,
+    the first since the edge rule). The run directories (`run.json` with the periods' windows,
+    `network.jsonl`, the containers' logs, the MCAP recording) lived in pytest's temporary directory
+    and went with the runner, so neither failure has a cause yet. The branch
+    `ci/integration-run-artifacts` (PR of 2026-12-02) keeps them under `runs/integration` and
+    uploads them when the integration step fails, as the artefact
+    `integration-runs-<run number>-<attempt>` kept 14 days, so the next recurrence can be read.
+    Maintainer: reopen #67 with the 2026-12-02 run, or note it there (the session cannot comment
+    on issues).

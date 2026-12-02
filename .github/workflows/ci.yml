@@ -270,7 +270,20 @@ jobs:
       # Software rendering keeps the simulator below real time, so the test's limits are in
       # simulation time where it matters and generous in wall-clock time.
       - name: Integration test (tests/integration, sim + bridge + vehicle in the depot, Nav2 active, NavigateToPose)
-        run: make test-integration
+        id: integration
+        run: mkdir -p runs && make test-integration PYTEST_FLAGS="--basetemp runs/integration"
+      # A failed integration test names its run directory (run.json, engine.log, the containers'
+      # logs, network.jsonl, the MCAP recording), which the runner would discard: the flakes of
+      # issues #67 and #79 left nothing to read. On failure, every test's run directory (some
+      # 20 MB each) is the artefact integration-runs-<run number>-<attempt>, kept 14 days.
+      - name: Upload the run directories of the integration tests (on failure)
+        if: failure() && steps.integration.outcome == 'failure'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: integration-runs-${{ github.run_number }}-${{ github.run_attempt }}
+          path: runs/integration
+          if-no-files-found: warn
+          retention-days: 14
       # The checkout belongs to the runner user (uid 1001); the dev container builds as uid 1000
       # and writes build/, install/ and log/ into the bind-mounted workspaces and the fetched
       # models into assets/fuel.
