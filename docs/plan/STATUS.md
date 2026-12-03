@@ -201,3 +201,19 @@ v0.3.0)
     `integration-runs-<run number>-<attempt>` kept 14 days, so the next recurrence can be read.
     Maintainer: reopen #67 with the 2026-12-02 run, or note it there (the session cannot comment
     on issues).
+    **Root cause of #79 found 2026-12-03** from the first uploaded run (CI run 47177170274, artefact
+    `integration-runs-425-1`): the example UGV's local costmap was empty for the whole run, every
+    one of its 346 published grids all zeros, while the lidar saw the crate at 0.55 m, and the
+    passing workstation run of 2026-10-30 shows the same. Nav2 makes each costmap a node of its own
+    under `local_costmap/`, and the obstacle layer subscribes to its topic as written, so the
+    relative `scan` of `nav2.yaml` was `/local_costmap/scan`, a topic nobody publishes (confirmed
+    with `ros2 node info` on a local run); the static layer takes the map by an absolute name, which
+    is why the planner still detoured around the crate (SLAM maps it) while MPPI drove blind on that
+    path and only the scan-based collision monitor kept the vehicle off the crate, scaling its speed
+    to nothing when the vehicle cut the corner: the deadlock the progress checker aborted every 20
+    s. The branch `fix/costmap-scan-topic` (PR of 2026-12-03) makes both costmaps' topic
+    `<robot_namespace>/scan`, replaced by the launch (nav2_common's ReplaceString, as nav2_bringup
+    does): with the rebuilt image the costmap marks the walls and the crate, the scenario passes
+    here in 30.5 s at 1.00 m from the crate, and under `namespace:=ugv1` the rewritten file reads
+    `/ugv1/scan`; the fleet test (`test_fleet.py`, a workstation test) is the one that exercises
+    that path end to end.

@@ -105,6 +105,21 @@ else
   fail "check-jsonschema accepted an unknown runtime key"
 fi
 if ! "${FIELDPROOF[@]}" manifest validate "$SCRATCH/bad.yaml" >/dev/null 2>&1; then pass "fieldproof manifest validate rejects it too (exit 2)"; else fail "fieldproof manifest validate accepted a bad manifest"; fi
+# A costmap is a node of its own under local_costmap/ (global_costmap/): a relative `scan` there
+# names a topic nobody publishes and the obstacle layer marks nothing, so the topic carries the
+# `<robot_namespace>` marker that navigation.launch.py replaces (nav2_common's ReplaceString).
+if python3 - <<'PY' examples/vehicles/ugv_nav2/src/ugv_nav2_bringup/config/nav2.yaml examples/vehicles/ugv_nav2/src/ugv_nav2_bringup/launch/navigation.launch.py
+import sys, yaml
+params = yaml.safe_load(open(sys.argv[1]))
+for costmap in ("local_costmap", "global_costmap"):
+    layer = params[costmap][costmap]["ros__parameters"]["obstacle_layer"]
+    for source in layer["observation_sources"].split():
+        topic = layer[source]["topic"]
+        assert topic == "<robot_namespace>/scan", f"{costmap} {source}: {topic!r}"
+launch = open(sys.argv[2]).read()
+assert "ReplaceString(" in launch and '"<robot_namespace>"' in launch, "the launch does not replace the marker"
+PY
+then pass "both costmaps' scan topic is <robot_namespace>/scan and the launch replaces the marker"; else fail "costmap scan topic: a relative name is a topic nobody publishes"; fi
 
 # ---------------------------------------------------------------------------------------------
 section "2. Generator"
