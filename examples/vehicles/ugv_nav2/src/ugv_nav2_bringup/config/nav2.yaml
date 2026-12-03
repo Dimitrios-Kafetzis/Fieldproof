@@ -158,7 +158,10 @@ local_costmap:
         enabled: true
         observation_sources: scan
         scan:
-          topic: scan
+          # Absolute, with the vehicle's namespace (navigation.launch.py replaces the marker): a
+          # costmap is a node of its own under local_costmap/ (global_costmap/), where a relative
+          # `scan` names a topic nobody publishes and the layer marks nothing.
+          topic: <robot_namespace>/scan
           max_obstacle_height: 2.0
           clearing: true
           marking: true
@@ -192,7 +195,7 @@ global_costmap:
         enabled: true
         observation_sources: scan
         scan:
-          topic: scan
+          topic: <robot_namespace>/scan # as the local costmap's
           max_obstacle_height: 2.0
           clearing: true
           marking: true

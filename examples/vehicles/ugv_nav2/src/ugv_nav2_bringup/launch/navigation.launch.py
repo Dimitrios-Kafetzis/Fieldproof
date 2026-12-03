@@ -18,7 +18,11 @@ its abort line on `/rosout` always has a listener (the manager carries its names
 `namespace` the parameter file is rewritten with the
 namespace as its root key (nav2_common's RewrittenYaml, as nav2_bringup does): a ROS 2 parameter
 file names its nodes, and `controller_server:` reaches `/controller_server` only, not
-`/ugv1/controller_server`.
+`/ugv1/controller_server`. Before that, the marker `<robot_namespace>` in the file becomes the
+namespace with a leading slash (nothing without one; nav2_common's ReplaceString, as nav2_bringup
+does): the costmaps' scan topic must be absolute, because each costmap is a node of its own under
+`local_costmap/` or `global_costmap/`, where a relative `scan` names a topic nobody publishes and
+the obstacle layer marks nothing (the controller then drives on the planner's path alone).
 """
 
 from launch.actions import (
@@ -29,11 +33,11 @@ from launch.actions import (
     TimerAction,
 )
 from launch.event_handlers import OnProcessStart
-from launch.substitutions import LaunchConfiguration, PathJoinSubstitution
+from launch.substitutions import LaunchConfiguration, PathJoinSubstitution, PythonExpression
 from launch_ros.actions import Node, PushRosNamespace, SetParameter
 from launch_ros.descriptions import ParameterFile
 from launch_ros.substitutions import FindPackageShare
-from nav2_common.launch import RewrittenYaml
+from nav2_common.launch import ReplaceString, RewrittenYaml
 
 from launch import LaunchDescription
 
@@ -63,9 +67,14 @@ def generate_launch_description() -> LaunchDescription:
     use_sim_time = LaunchConfiguration("use_sim_time")
     autostart = LaunchConfiguration("autostart")
     log_level = LaunchConfiguration("log_level")
+    # `<robot_namespace>` in the parameter file: `/ugv1` under a namespace, nothing without one.
+    namespace_prefix = PythonExpression(["'/' + '", namespace, "' if '", namespace, "' else ''"])
     params = ParameterFile(
         RewrittenYaml(
-            source_file=LaunchConfiguration("params_file"),
+            source_file=ReplaceString(
+                source_file=LaunchConfiguration("params_file"),
+                replacements={"<robot_namespace>": namespace_prefix},
+            ),
             param_rewrites={},
             root_key=namespace,
             convert_types=True,
