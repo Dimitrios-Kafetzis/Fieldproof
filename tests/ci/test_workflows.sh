@@ -158,8 +158,17 @@ assert "make test-cockpit" in runs("cockpit"), "cockpit job"
 assert "make test-layout" in runs("tooling-tests"), "layout tests"
 assert "make test-ros" in runs("images") and "make tidy" in runs("images"), "ROS tests in the image job"
 assert any("pnpm/action-setup" in str(s.get("uses", "")) for s in jobs["cockpit"]["steps"]), "pnpm setup"
+steps = jobs["images"]["steps"]
+integration = next(s for s in steps if s.get("id") == "integration")
+assert "make test-integration" in integration["run"], "the integration step"
+assert "--basetemp runs/integration" in integration["run"], "the run directories are kept"
+uploads = [s for s in steps if "actions/upload-artifact" in str(s.get("uses", ""))]
+assert len(uploads) == 1 and uploads[0]["with"]["path"] == "runs/integration", "the run directories are uploaded"
+condition = str(uploads[0]["if"])
+assert "failure()" in condition and "steps.integration.outcome == 'failure'" in condition, "on a failed integration test only"
+assert uploads[0]["with"]["retention-days"] == 14, "kept 14 days"
 PY
-then pass "ci.yml: engine (uv), cockpit (pnpm), layout and ROS workspace (dev container) tests are wired"; else fail "ci.yml layer test jobs"; fi
+then pass "ci.yml: engine (uv), cockpit (pnpm), layout and ROS workspace (dev container) tests are wired; the integration tests' run directories are uploaded on failure"; else fail "ci.yml layer test jobs"; fi
 
 if python3 - <<'PY'
 import yaml

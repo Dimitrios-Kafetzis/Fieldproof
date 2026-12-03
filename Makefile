@@ -224,10 +224,11 @@ test-vehicles: ## Vehicle tests: every robot.yaml validates, the generated Docke
 
 # Needs the stack images (make images), the example vehicle image (make vehicle-image) and the
 # Fuel models (make assets); runs on the host from the engine's environment and drives Docker.
-# FIELDPROOF_IT_KEEP=1 leaves the containers of the vertical-slice test running after a failure.
+# FIELDPROOF_IT_KEEP=1 leaves the containers of the vertical-slice test running after a failure;
+# PYTEST_FLAGS="--basetemp runs/integration" keeps the run directories (CI uploads them on failure).
 test-integration: ## Integration tests (tests/integration): the vertical slice by hand, then `fieldproof run` of the example scenario, an interrupted run, the fleet, the radio links, the events, the world events, the faults, the clock modes
 	$(UV) sync --locked --project engine
-	$(UV) run --locked --project engine pytest -s -v tests/integration
+	$(UV) run --locked --project engine pytest -s -v $(PYTEST_FLAGS) tests/integration
 
 # Two lockstep runs and their comparison (task P2-T04), too slow for every PR: the nightly
 # scenario workflow runs it; PYTEST_FLAGS="--basetemp runs/determinism" keeps the run directories
