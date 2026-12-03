@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.20.5](https://github.com/Dimitrios-Kafetzis/Fieldproof/compare/v0.20.4...v0.20.5) (2026-12-03)
+
+
+### Build and dependencies
+
+* **deps:** bump the actions group with 2 updates ([#137](https://github.com/Dimitrios-Kafetzis/Fieldproof/issues/137)) ([fa569b8](https://github.com/Dimitrios-Kafetzis/Fieldproof/commit/fa569b869c3f86e406b9bffb522f808b507c349c))
+* **deps:** bump the python group in /engine with 3 updates ([#138](https://github.com/Dimitrios-Kafetzis/Fieldproof/issues/138)) ([ae1d365](https://github.com/Dimitrios-Kafetzis/Fieldproof/commit/ae1d365cfefa7c806dda4cb49c13e44674a51279))
+* **deps:** bump vitest in /cockpit in the node group ([#136](https://github.com/Dimitrios-Kafetzis/Fieldproof/issues/136)) ([48ca87f](https://github.com/Dimitrios-Kafetzis/Fieldproof/commit/48ca87fa9fab0e9005ab87c80dcc75a7a35449df))
+
 ## [0.20.4](https://github.com/Dimitrios-Kafetzis/Fieldproof/compare/v0.20.3...v0.20.4) (2026-11-25)
 
 
