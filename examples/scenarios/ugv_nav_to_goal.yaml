@@ -43,10 +43,10 @@ assertions:
     type: within_time
     action: drive_ahead
     max_s: 4m
-  # The lidar keeps publishing (measured in simulation time). Its nominal rate is 10 Hz and a
-  # GPU host achieves it, but with software rendering on a two-core CI runner the sensor
-  # thread falls behind the physics and the scan arrives at about 3 Hz of simulation time, so
-  # the example asks for a floor every host clears; a scenario for GPU hosts can ask for 8 Hz.
+  # The lidar keeps publishing. The rate counts messages per simulation second (the observer
+  # places them on /clock), so the sensor's nominal 10 Hz holds on a GPU host and under software
+  # rendering on a hosted runner alike (the renderer paces the physics, it thins no scan); the
+  # wide floor tells a silent lidar from a streaming one, and a scenario can ask for 8 Hz.
   - name: lidar_streams
     type: topic_rate
     topic: scan
