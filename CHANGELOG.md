@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.20.6](https://github.com/Dimitrios-Kafetzis/Fieldproof/compare/v0.20.5...v0.20.6) (2026-12-03)
+
+
+### Bug fixes
+
+* **engine:** give the example UGV's costmaps an absolute scan topic ([#142](https://github.com/Dimitrios-Kafetzis/Fieldproof/issues/142)) ([4d93ba6](https://github.com/Dimitrios-Kafetzis/Fieldproof/commit/4d93ba65f306a1575a3c9078ef7fbabaff21fe73))
+
 ## [0.20.5](https://github.com/Dimitrios-Kafetzis/Fieldproof/compare/v0.20.4...v0.20.5) (2026-12-03)
 
 
