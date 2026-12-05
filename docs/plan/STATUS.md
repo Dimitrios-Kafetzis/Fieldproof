@@ -216,4 +216,15 @@ v0.3.0)
     does): with the rebuilt image the costmap marks the walls and the crate, the scenario passes
     here in 30.5 s at 1.00 m from the crate, and under `namespace:=ugv1` the rewritten file reads
     `/ugv1/scan`; the fleet test (`test_fleet.py`, a workstation test) is the one that exercises
-    that path end to end.
+    that path end to end. Merged 2026-12-05 (#142, 0.20.6); the nightly UGV scenario passed on
+    2026-12-04 and 2026-12-05.
+    **Determinism nightly (2026-11-24, 2026-11-25, 2026-12-04): the lidar rate on the wall
+    clock.** All three failures are `lidar_streams` of `ugv_lockstep` at 0.8 to 1.8 Hz below the
+    2 Hz floor, while the recording of 2026-12-04 (artefact `determinism-runs-252-1`) holds one
+    scan per 0.1 s step, 10 Hz of simulation time throughout. The observer placed the rate
+    windows on the wall clock (the docs promised simulation time since P1-T06), so in lockstep,
+    where a step took 0.5 to 0.7 s of wall clock on the runner, the 10 Hz lidar read 1.4 to 2 Hz
+    and failed whenever the runner was a little slower. The branch `fix/topic-rate-sim-time` (PR
+    of 2026-12-05) places the windows on the observer's simulation clock (`/clock`), which the
+    recordings of every CI run show the lidar holds at 10 Hz under software rendering too; the
+    examples keep their 2 Hz floor as a silent-lidar check.

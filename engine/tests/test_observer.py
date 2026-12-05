@@ -436,12 +436,42 @@ def test_observer_subscribes_and_streams_messages(run_dir: Path) -> None:
     assert watcher.run() == 0
 
 
+def test_observer_rates_count_simulation_seconds(run_dir: Path) -> None:
+    """A 10 Hz lidar reads 10 Hz when a 0.1 s lockstep step takes 0.6 s of wall clock, and a
+    held world (no messages, no simulation time) freezes the window instead of emptying it.
+    """
+    ros, _gz, clock, watcher = started(run_dir)
+    ros.types["/scan"] = "sensor_msgs/msg/LaserScan"
+    ros.spin_once(0.1)  # subscribed before /clock is known: no rate sample yet
+    assert not [s for s in samples(run_dir) if s["kind"] == "rate"]
+    ros.deliver("/scan", SimpleNamespace(ranges=[1.0]))  # counted, but placed on no clock
+    for i in range(30):
+        clock.t = 100.0 + i * 0.6
+        ros.sim = 10.0 + i * 0.1
+        ros.deliver("/scan", SimpleNamespace(ranges=[1.0]))
+    ros.spin_once(0.1)
+    rates = [s for s in samples(run_dir) if s["kind"] == "rate"]
+    assert rates[-1]["hz"] == pytest.approx(10.0)  # 20 scans in the last 2 s of simulation
+    assert rates[-1]["total"] == 31
+    assert rates[-1]["sim"] == pytest.approx(12.9)
+    metrics = json.loads(ros.published["/fieldproof/metrics"][-1])
+    assert metrics["rates_hz"]["/scan"] == pytest.approx(10.0)
+    clock.t += 30.0  # the world held for half a minute of wall clock: nothing arrives
+    ros.spin_once(0.1)
+    rates = [s for s in samples(run_dir) if s["kind"] == "rate"]
+    assert rates[-1]["hz"] == pytest.approx(10.0)
+    assert rates[-1]["sim"] == pytest.approx(12.9)
+    watcher.stop()
+    assert watcher.run() == 0
+
+
 def test_observer_timers_and_side_channels(run_dir: Path) -> None:
     ros, gz, clock, watcher = started(run_dir)
     traffic(ros, gz, clock)
     # Timers: a rate sample once the window is covered, metrics with the real-time factor, the
-    # engine log relayed onto /fieldproof/events.
-    clock.t = 103.5
+    # engine log relayed onto /fieldproof/events. The rate window is placed on the simulation
+    # clock: the wall clock is ten seconds past the last scan, the simulation 1.25 s.
+    clock.t = 112.5
     ros.sim = 12.5
     ros.spin_once(0.1)
     rates = [s for s in samples(run_dir) if s["kind"] == "rate"]
@@ -449,13 +479,14 @@ def test_observer_timers_and_side_channels(run_dir: Path) -> None:
     assert rates[-1]["topic"] == "/scan"
     assert rates[-1]["hz"] == pytest.approx(1.5)  # 3 of 6 messages in the last 2 s of sim time
     assert rates[-1]["total"] == 6
+    assert rates[-1]["sim"] == 12.5
     clocks = [s for s in samples(run_dir) if s["kind"] == "clock"]
     assert clocks[-1]["sim"] == 12.5
     metrics = json.loads(ros.published["/fieldproof/metrics"][-1])
     assert metrics["poses"]["ugv1"]["x"] == 1.2
     assert metrics["rates_hz"]["/scan"] == pytest.approx(1.5)
     assert metrics["recording"] is False
-    clock.t = 104.5
+    clock.t = 113.5
     ros.sim = 13.0
     ros.spin_once(0.1)
     assert json.loads(ros.published["/fieldproof/metrics"][-1])["rtf"] == pytest.approx(0.5)

@@ -140,7 +140,10 @@ of the acknowledgement (a few milliseconds on one host), so a lockstep run is a 
 than real time; on a host where the world itself cannot reach real time (software rendering)
 the stepping is as slow as the world, and the stack gets more wall-clock time per simulation
 second than it would free-running, which makes a lockstep run on a slow host closer to a fast
-one than two free-running runs are.
+one than two free-running runs are. The pace does not show in the topic rates: the observer
+places every message on the simulation clock, so a 10 Hz lidar reads 10 Hz however long a step
+takes, and a held world freezes the windows rather than emptying them
+([assertions.md](assertions.md#topic_rate)).
 
 ## Pausing, resuming and stepping
 
