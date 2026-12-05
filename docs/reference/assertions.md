@@ -132,7 +132,11 @@ Fails at the first window below `min_hz` or above `max_hz` after `after_s`; pass
 the timeline, or fails there if no window was measured. Evidence: `windows`, `lowest_hz`,
 `highest_hz`, `messages`, and the failing `window`. Metrics: `mean_hz`, `lowest_hz`,
 `highest_hz`, `messages`. The examples ask for a wide floor (2 Hz) that tells a silent lidar
-from a streaming one; a scenario can ask for the nominal rate less a margin (8 Hz).
+from a streaming one; a scenario can ask for the nominal rate less a margin (8 Hz). Since the
+window counts simulation seconds, it has to fit the simulation time the timeline covers: a
+drive of 16 s of simulation takes 42 s of wall clock on a hosted runner, and a 30 s window would
+never fill there (`no rate of ... was measured`), so `ugv_obstacle_replan` measures its path over
+10 s windows.
 
 ### `no_collision`
 

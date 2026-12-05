@@ -227,4 +227,9 @@ v0.3.0)
     and failed whenever the runner was a little slower. The branch `fix/topic-rate-sim-time` (PR
     of 2026-12-05) places the windows on the observer's simulation clock (`/clock`), which the
     recordings of every CI run show the lidar holds at 10 Hz under software rendering too; the
-    examples keep their 2 Hz floor as a silent-lidar check.
+    examples keep their 2 Hz floor as a silent-lidar check. The first CI run of the branch caught
+    the other side of the change: `ugv_obstacle_replan`'s `kept_planning` window of 30 s, once of
+    simulation time, never filled in a drive of 16 s of simulation (42 s of wall clock on the
+    runner), so the window is 10 s (Nav2 publishes a path every 0.42 s of simulation time on the
+    runner and a GPU host alike, the recoveries left 5 s at most), and the docs say a window has
+    to fit the timeline's simulation span.
