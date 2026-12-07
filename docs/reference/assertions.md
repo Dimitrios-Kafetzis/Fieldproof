@@ -121,14 +121,22 @@ A ROS topic keeps publishing at a rate.
 | `after_s` | grace period after the timeline starts before windows count, 0 by default |
 | `message_type` | `sensor_msgs/msg/LaserScan`; discovered from the graph when absent |
 
-The observer emits one rate per second once a full window has passed since it subscribed.
+The observer emits one rate a second (of wall clock) once a full window of simulation time has
+passed since it subscribed. The messages are placed on the observer's simulation clock
+(`/clock`), so the rate is messages per simulation second whatever the real-time factor of the
+host: the reference UGV's 10 Hz lidar reads 10 Hz on a GPU host and under software rendering on a
+hosted runner alike (the renderer paces the physics there and thins nothing), a world held or
+stepped in lockstep thins no rate either (a 0.1 s step that takes half a second of wall clock
+still carries one scan), and a stalled simulator freezes the windows rather than failing them.
 Fails at the first window below `min_hz` or above `max_hz` after `after_s`; passes at the end of
 the timeline, or fails there if no window was measured. Evidence: `windows`, `lowest_hz`,
 `highest_hz`, `messages`, and the failing `window`. Metrics: `mean_hz`, `lowest_hz`,
-`highest_hz`, `messages`. Rendering sensors do not always reach their nominal rate in
-simulation time: with software rendering on a two-core CI runner the reference UGV's 10 Hz
-lidar arrives at about 3 Hz of simulation time while a GPU host gives 9 to 10 Hz, so the
-example asks for 2 Hz and a scenario meant for GPU hosts can ask for more.
+`highest_hz`, `messages`. The examples ask for a wide floor (2 Hz) that tells a silent lidar
+from a streaming one; a scenario can ask for the nominal rate less a margin (8 Hz). Since the
+window counts simulation seconds, it has to fit the simulation time the timeline covers: a
+drive of 16 s of simulation takes 42 s of wall clock on a hosted runner, and a 30 s window would
+never fill there (`no rate of ... was measured`), so `ugv_obstacle_replan` measures its path over
+10 s windows.
 
 ### `no_collision`
 

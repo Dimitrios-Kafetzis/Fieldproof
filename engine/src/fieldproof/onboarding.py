@@ -307,8 +307,8 @@ timeline:
     action: wait
     duration_s: 20s
 assertions:
-  # The lidar keeps publishing (simulation time; 10 Hz nominal, a few Hz with software
-  # rendering on a small CI runner).
+  # The lidar keeps publishing (10 Hz nominal, counted per simulation second, which software
+  # rendering on a small CI runner does not thin; the floor tells a silent lidar from a live one).
   - name: lidar_streams
     type: topic_rate
     topic: scan
