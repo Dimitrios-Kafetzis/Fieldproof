@@ -309,8 +309,8 @@ dev = [
 requires-dist = [
     { name = "docker", specifier = "==7.2.0" },
     { name = "fieldproof-bridge", editable = "../bridge/fieldproof_bridge" },
-    { name = "mcap", specifier = "==1.6.0" },
-    { name = "mcap-ros2-support", specifier = "==0.6.0" },
+    { name = "mcap", specifier = "==1.7.0" },
+    { name = "mcap-ros2-support", specifier = "==0.7.0" },
     { name = "pydantic", specifier = "==2.14.4" },
     { name = "pyyaml", specifier = "==6.0.4" },
     { name = "rich", specifier = "==15.0.0" },
@@ -323,7 +323,7 @@ dev = [
     { name = "fieldproof-example-events", editable = "../examples/plugins/example_events" },
     { name = "pytest", specifier = "==9.2.0" },
     { name = "pytest-cov", specifier = "==7.1.0" },
-    { name = "types-docker", specifier = "==7.2.0.20261122" },
+    { name = "types-docker", specifier = "==7.2.0.20261204" },
 ]
 
 [[package]]
@@ -430,27 +430,27 @@ wheels = [
 
 [[package]]
 name = "mcap"
-version = "1.6.0"
+version = "1.7.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "lz4" },
     { name = "zstandard" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ca/6a/5039c5204c30478a27c9bd28ef2b5d1e947cae35b2636fae786ff777c1c6/mcap-1.6.0.tar.gz", hash = "sha256:d9aa1d9706ada964740536c7598b735a5aab677493d52c2be59fbd7467ec5664", size = 25657, upload-time = "2026-10-19T17:48:51.008Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/ce/2a/6460d5ef74579cbd65b4b7caa767d41b93eb28b40617ccd5bb652cc35d96/mcap-1.7.0.tar.gz", hash = "sha256:330bb88af45f0f82e0af35806fe6a9f07dc32bad1a891f08ad6fa20bd7109a95", size = 37036, upload-time = "2026-12-02T19:40:28.421Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/cd/15/fa7ff687a128ec51084a48fb1e039b247a9add47b974c125278d97f370be/mcap-1.6.0-py3-none-any.whl", hash = "sha256:7cd37fba2cf51d033f2139ca837d2ed3024dcec3cd9f8ecdf3d4d15930df6e17", size = 21955, upload-time = "2026-10-19T17:48:49.61Z" },
+    { url = "https://files.pythonhosted.org/packages/d3/e9/964210a03ee2b43cae1cac77e4ec5158b89c151876b660dabaa160864bcd/mcap-1.7.0-py3-none-any.whl", hash = "sha256:472c93a96511a24342b1b6c70fe3021a555de27c1d91ecfd3c6a2e2fb9ba37b3", size = 26669, upload-time = "2026-12-02T19:40:27.192Z" },
 ]
 
 [[package]]
 name = "mcap-ros2-support"
-version = "0.6.0"
+version = "0.7.0"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "mcap" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/49/40/2ffa9b837d3f243d889fa6a115db642033d9d3fd6a98abcfbf5eb66a943f/mcap_ros2_support-0.6.0.tar.gz", hash = "sha256:eb3058fa9dfba1c4e828fed1c02d133d2361db6446cf3f54b850de3b612fcb34", size = 24568, upload-time = "2026-10-19T17:50:49.816Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/71/61/4023909d5e748dfb04b9b003af9dc9d16cc06d4e3e93296da66e1cb230a6/mcap_ros2_support-0.7.0.tar.gz", hash = "sha256:de6b7cc5449b5c198f46138d89d105431b6f437ef47b5aeb59e931ee9c83367f", size = 26760, upload-time = "2026-12-02T19:40:09.622Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/8a/19/0dfd9356fa4eac4efd68fbde35242f3f04fa500f53fc7149579611318f3b/mcap_ros2_support-0.6.0-py3-none-any.whl", hash = "sha256:0b5f86c88432a1370b6c8f0e8a26d1403dc02495d751052e3dd9f9a0679645ef", size = 22585, upload-time = "2026-10-19T17:50:48.551Z" },
+    { url = "https://files.pythonhosted.org/packages/a0/b1/4dd1887c49bef703f47d56a3c8622e54098b123665c463c69722f8d619c4/mcap_ros2_support-0.7.0-py3-none-any.whl", hash = "sha256:865841fcd3af182f87a4ba94c274e027beced069c42134760e6fd1fec2e6268a", size = 23358, upload-time = "2026-12-02T19:40:08.347Z" },
 ]
 
 [[package]]
@@ -781,15 +781,15 @@ wheels = [
 
 [[package]]
 name = "types-docker"
-version = "7.2.0.20261122"
+version = "7.2.0.20261204"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "requests" },
     { name = "urllib3" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/e5/4c/b192c2d36ff0d6436f6e81b73d486d7829c7e521492746358fdee2ac9b44/types_docker-7.2.0.20261122.tar.gz", hash = "sha256:69a7f1910c3cffb4ddf7fb3165bad6141058b03ec2679c73b56cd961e7772db7", size = 37518, upload-time = "2026-11-22T09:01:20.065Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/ea/a0/d33b7a8ce99f5f116c5ae1d9213c76c7f83b666bfcaf3b041c37ba1e4db1/types_docker-7.2.0.20261204.tar.gz", hash = "sha256:01eb96ac8e7ae1572534a69347dceae339032117ebf23e68134c5007ac562cf3", size = 37556, upload-time = "2026-12-04T02:38:55.732Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/96/0b/475485b9f2ce5992bf57c5c02cc32c20b48943922c4ecda2b6d1dfb1f8d9/types_docker-7.2.0.20261122-py3-none-any.whl", hash = "sha256:5f2b9c12c67570118b3083610e27db067fc88a9f484244f72ba5bd4e45d8184f", size = 51464, upload-time = "2026-11-22T09:01:19.168Z" },
+    { url = "https://files.pythonhosted.org/packages/ce/5d/86f5c6ab2bbe60bff818d444afb6ceee60af9f0f87e925895eb705634e33/types_docker-7.2.0.20261204-py3-none-any.whl", hash = "sha256:44b6b208b5bfaf28782bbe37db48634ab98e2ef49d1c6093ced50b23ae04e3f6", size = 51468, upload-time = "2026-12-04T02:38:54.539Z" },
 ]
 
 [[package]]

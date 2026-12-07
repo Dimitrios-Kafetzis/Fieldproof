@@ -34,8 +34,8 @@ classifiers = [
 dependencies = [
   "docker==7.2.0",
   "fieldproof-bridge",
-  "mcap==1.6.0",
-  "mcap-ros2-support==0.6.0",
+  "mcap==1.7.0",
+  "mcap-ros2-support==0.7.0",
   "pydantic==2.14.4",
   "pyyaml==6.0.4",
   "rich==15.0.0",
@@ -116,7 +116,7 @@ dev = [
   "fieldproof-example-assertions",
   "pytest==9.2.0",
   "pytest-cov==7.1.0",
-  "types-docker==7.2.0.20261122",
+  "types-docker==7.2.0.20261204",
 ]
 
 [tool.hatch.version]
