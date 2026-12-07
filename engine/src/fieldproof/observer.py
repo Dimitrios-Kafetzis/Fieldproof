@@ -7,9 +7,10 @@ and starts it on ``observe.json`` (:func:`fieldproof.assertions.observe_plan`). 
 
 - records the scenario's topics with ``ros2 bag record`` into ``recording/`` (MCAP) when the
   scenario asks for it, the ``/fieldproof/*`` side channels always included;
-- subscribes to the ROS topics the assertions name, measuring rates over sliding windows,
-  extracting fields and measuring the age of stamped messages (task P2-T05: the header stamp
-  against the simulation clock at receipt, a ``latency`` window once a second), asks the
+- subscribes to the ROS topics the assertions name, measuring rates over sliding windows of
+  simulation seconds (a stepped or held world thins no rate), extracting fields and measuring
+  the age of stamped messages (task P2-T05: the header stamp against the simulation clock at
+  receipt, a ``latency`` window once a second), asks the
   lifecycle nodes the assertions name for their state once a second (``lifecycle`` samples,
   also from their transition events), and subscribes to the Gazebo ground truth
   (``/world/<name>/pose/info`` for the models, the vehicles' contact sensors), appending one
@@ -168,7 +169,13 @@ def json_value(value: Any) -> Any:
 
 
 class RateWindow:
-    """Message times over a sliding window."""
+    """Message times over a sliding window of simulation seconds.
+
+    The window is placed on the simulation clock, not the wall clock, so a sensor's nominal
+    rate holds whatever the real-time factor: in lockstep a 0.1 s step can take half a second
+    of wall clock and the reference UGV's 10 Hz lidar would read 2 Hz on it (the Determinism
+    job's `lidar_streams` failures of 2026-11-24 to 2026-12-04), and a held world thins no rate.
+    """
 
     def __init__(self, window_s: float) -> None:
         self.window_s = window_s
@@ -176,12 +183,14 @@ class RateWindow:
         self.total = 0
         self.started: float | None = None
 
-    def add(self, t: float) -> None:
-        """One message at `t`."""
+    def add(self, t: float | None) -> None:
+        """One message at simulation time `t` (None before `/clock` is known: counted, unplaced)."""
+        self.total += 1
+        if t is None:
+            return
         if self.started is None:
             self.started = t
         self.times.append(t)
-        self.total += 1
         self._prune(t)
 
     def _prune(self, now: float) -> None:
@@ -1112,9 +1121,8 @@ class Observer:
                 self.subscribed.add(topic)
                 continue
             self.subscribed.add(topic)
-            now = self.clock()
             if topic in self.rates:
-                self.rates[topic].started = now
+                self.rates[topic].started = self.ros.now_sim()
             self.sink.emit("subscribed", topic=topic, type=type_name)
         self._check_ready()
 
@@ -1139,10 +1147,9 @@ class Observer:
     # --------------------------------------------------------------------------- callbacks
     def on_message(self, topic: str, message: Any) -> None:
         """A ROS message of a watched topic."""
-        now = self.clock()
         window = self.rates.get(topic)
         if window is not None:
-            window.add(now)
+            window.add(self.ros.now_sim())
         latency = self.latencies.get(topic)
         if latency is not None:
             self._measure_latency(topic, latency, message)
@@ -1260,16 +1267,15 @@ class Observer:
 
     # -------------------------------------------------------------------------------- timers
     def emit_rates(self) -> None:
-        """One rate sample per watched topic whose window is full."""
-        now = self.clock()
+        """One rate sample per watched topic whose window is full (of simulation seconds)."""
         sim = self.ros.now_sim()
         for topic, window in self.rates.items():
-            if topic in self.subscribed and window.covered(now):
+            if sim is not None and topic in self.subscribed and window.covered(sim):
                 self.sink.emit(
                     "rate",
                     sim,
                     topic=topic,
-                    hz=round(window.rate(now), 3),
+                    hz=round(window.rate(sim), 3),
                     window_s=window.window_s,
                     total=window.total,
                 )
@@ -1310,7 +1316,11 @@ class Observer:
             "rtf": rtf,
             "drift_s": drift,
             **state,
-            "rates_hz": {t: round(w.rate(now), 2) for t, w in self.rates.items() if w.covered(now)},
+            "rates_hz": {
+                t: round(w.rate(sim), 2)
+                for t, w in self.rates.items()
+                if sim is not None and w.covered(sim)
+            },
             "poses": self.poses,
             "lifecycle": dict(self.lifecycle_states),
             "recording": self.recorder.alive if self.recorder is not None else False,
