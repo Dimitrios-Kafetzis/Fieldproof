@@ -1,5 +1,18 @@
 # Changelog
 
+## [0.20.7](https://github.com/Dimitrios-Kafetzis/Fieldproof/compare/v0.20.6...v0.20.7) (2026-12-07)
+
+
+### Bug fixes
+
+* **engine:** measure topic rates in simulation time ([#144](https://github.com/Dimitrios-Kafetzis/Fieldproof/issues/144)) ([56778c6](https://github.com/Dimitrios-Kafetzis/Fieldproof/commit/56778c65438c57836f18f16dac4443c8c9c46e64))
+
+
+### Build and dependencies
+
+* **deps:** bump the actions group with 2 updates ([#146](https://github.com/Dimitrios-Kafetzis/Fieldproof/issues/146)) ([832c47a](https://github.com/Dimitrios-Kafetzis/Fieldproof/commit/832c47ab908bfd0d8afad964e2148e587f551dcd))
+* **deps:** bump the node group in /cockpit with 4 updates ([#145](https://github.com/Dimitrios-Kafetzis/Fieldproof/issues/145)) ([5a8c174](https://github.com/Dimitrios-Kafetzis/Fieldproof/commit/5a8c1749f83e9f4eb1c3d632c1125158317bb556))
+
 ## [0.20.6](https://github.com/Dimitrios-Kafetzis/Fieldproof/compare/v0.20.5...v0.20.6) (2026-12-03)
 
 
