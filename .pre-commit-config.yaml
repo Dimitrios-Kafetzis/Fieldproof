@@ -68,14 +68,14 @@ repos:
         exclude: ^examples/fieldproof-example-vehicle/src/example_ugv_bringup/(setup\.py|launch/.*)$
         additional_dependencies:
           - docker==7.2.0
-          - mcap==1.6.0
-          - mcap-ros2-support==0.6.0
+          - mcap==1.7.0
+          - mcap-ros2-support==0.7.0
           - pydantic==2.14.4
           - pytest==9.2.0
           - pyyaml==6.0.4
           - rich==15.0.0
           - typer==0.29.3
-          - types-docker==7.2.0.20261122
+          - types-docker==7.2.0.20261204
 
   # ---------------------------------------------------------------- C++ and CMake
   - repo: https://github.com/pre-commit/mirrors-clang-format
