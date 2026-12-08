@@ -218,8 +218,8 @@ v0.3.0)
     `/ugv1/scan`; the fleet test (`test_fleet.py`, a workstation test) is the one that exercises
     that path end to end. Merged 2026-12-05 (#142, 0.20.6); the nightly UGV scenario passed on
     2026-12-04 and 2026-12-05.
-    **Determinism nightly (2026-11-24, 2026-11-25, 2026-12-04): the lidar rate on the wall
-    clock.** All three failures are `lidar_streams` of `ugv_lockstep` at 0.8 to 1.8 Hz below the
+    **Determinism nightly (2026-11-24, 2026-11-25, 2026-12-04, 2026-12-06): the lidar rate on the
+    wall clock.** All four failures are `lidar_streams` of `ugv_lockstep` at 0.8 to 1.8 Hz below the
     2 Hz floor, while the recording of 2026-12-04 (artefact `determinism-runs-252-1`) holds one
     scan per 0.1 s step, 10 Hz of simulation time throughout. The observer placed the rate
     windows on the wall clock (the docs promised simulation time since P1-T06), so in lockstep,
@@ -232,4 +232,8 @@ v0.3.0)
     simulation time, never filled in a drive of 16 s of simulation (42 s of wall clock on the
     runner), so the window is 10 s (Nav2 publishes a path every 0.42 s of simulation time on the
     runner and a GPU host alike, the recoveries left 5 s at most), and the docs say a window has
-    to fit the timeline's simulation span.
+    to fit the timeline's simulation span. Merged 2026-12-07 (#144, 0.20.7). The merges of #147
+    and #148 that evening fell into a GitHub Actions outage (the push runs failed at startup
+    with no jobs, the Docs and Release runs were never created), so CI, Images, Scenario tests
+    and Docs were dispatched by hand on `main` and the push of this note gives release-please
+    the run that tags 0.20.7.
